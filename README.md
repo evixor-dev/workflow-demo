@@ -39,23 +39,6 @@ The script will:
 2. Execute the pipeline (add → multiply → subtract → divide → fibonacci).
 3. Print the full execution timeline of every pipeline as JSON to the console.
 
-### Expected output (abridged)
-
-```json
-[
-  [
-    {"type": "start", "pipelineName": "math", "workflowId": "..."},
-    {"type": "step", "stepName": "init"},
-    {"type": "step", "stepName": "add", "result": {"drops": [11]}},
-    {"type": "step", "stepName": "multiply", "result": {"drops": [77]}},
-    {"type": "step", "stepName": "subtract", "result": {"drops": [-74]}},
-    {"type": "step", "stepName": "divide", "result": {"drops": [-10.5714...]}},
-    {"type": "step", "stepName": "subpipeline", "result": {"drops": [[1,2,3,5,8]]}},
-    {"type": "step", "stepName": "submit", "result": {"drops": [[1,2,3,5,8]]}},
-    {"type": "end"}
-  ]
-]
-```
 
 ## Project Structure
 
