@@ -34,5 +34,5 @@ const timelines = await Promise.all(timelinePromises);
 // Filter out any null/undefined entries (defensive)
 const validTimelines = timelines.filter((tl): tl is NonNullable<typeof tl> => tl != null);
 
-const serializedResult = JSON.stringify(validTimelines);
+const serializedResult = JSON.stringify({timelines: validTimelines});
 console.log(serializedResult);
