@@ -7,6 +7,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@evixor/evixor-runtime':
+        specifier: ^0.9.1
+        version: 0.9.3
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -176,6 +180,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@evixor/evixor-runtime@0.9.3':
+    resolution: {integrity: sha512-7AVsLsUTFOws8RIUrreA8XW1fCjr+wUSvuBIUZe2SP3xKMRSVLNjqY6EXfTSUx5BUC42uv9htMs3cIPksqJJTg==}
+
   '@types/node@22.20.0':
     resolution: {integrity: sha512-QWlFW2wf3nTjC13/DqRnBpR4ZO36VJH/JVBkA/vcnmbTBNQIlnObqyqZE1tUR7+Ni23Lda8R1BxMfbXRpCUx5g==}
 
@@ -281,6 +288,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.1':
     optional: true
+
+  '@evixor/evixor-runtime@0.9.3': {}
 
   '@types/node@22.20.0':
     dependencies:
