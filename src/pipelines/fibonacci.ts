@@ -10,41 +10,35 @@
  * Payload: { target: number, current?: number[] }
  */
 
-import { EvixorPipeline, EvixorCtx, EvixorRuntimeApi, controlReRun } from "@evixor/evixor-runtime";
+import { EvixorPipeline, EvixorCtx, EvixorRuntimeApi, SubpipelineReturnsEntry, controlReRun } from "@evixor/evixor-runtime";
 import { add } from "../steps/index.js";
 
 export default (pl: EvixorPipeline) =>
   pl
-    // Seed the sequence: [1, 2] on first run, or compute the next term
     .next((ctx: EvixorCtx) => {
-      const { current: sequence } = ctx.payload;
-      if (!sequence) {
-        ctx.current.input = { a: 1, b: 2 };
+      const { current } = ctx.payload;
+      if (!current) {
+        ctx.current.feed = { a: 1, b: 2 }
       } else {
-        ctx.current.input = { a: sequence[sequence.length - 2], b: sequence[sequence.length - 1] };
+        ctx.current.feed = { a: current[current.length - 2], b: current[current.length - 1] }
       }
     })
-
     .step("add", add)
-
-    // Append the result, check against target, and decide whether to re-run
     .next((ctx: EvixorCtx) => {
       const result = ctx.current.drop[0];
-      const { target, current: sequence } = ctx.payload;
-
-      const nextSequence = sequence
-        ? [...sequence, result]
-        : [1, 2, result];
-
-      ctx.current.input = { target, current: nextSequence };
+      const { target, current } = ctx.payload;
+      if (current) {
+        ctx.current.feed = { target, current: [...current, result] };
+      } else {
+        ctx.current.feed = { target, current: [1, 2, result] };
+      }
 
       if (result < target) {
         controlReRun(ctx);
+        return;
       }
     })
-
-    // Submit the complete sequence as the final output
     .step("submit", (runtime: EvixorRuntimeApi) => {
-      const { current: sequence } = runtime.getInput<{ current: number[] }>();
-      runtime.submitDrop(sequence);
+      const { current } = runtime.getFeed();
+      runtime.submitDrop(current);
     });

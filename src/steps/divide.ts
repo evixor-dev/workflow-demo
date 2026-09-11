@@ -9,7 +9,7 @@ import type { EvixorRuntimeApi } from "@evixor/evixor-runtime";
  * When b === 0 the step reports a fatal error and halts the pipeline.
  */
 export function divide(runtime: EvixorRuntimeApi) {
-  const { a, b } = runtime.getInput<{ a: number; b: number }>();
+  const { a, b } = runtime.getFeed<{ a: number; b: number }>();
   if (b === 0) {
     runtime.error({}, "Division by zero", null, true);
     return;
