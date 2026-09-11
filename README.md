@@ -206,4 +206,4 @@ Just those three — no need to include `node_modules`, `package.json`, or `tsco
 ## License
 
 The demo source code in this repository is licensed under the MIT License.
-The underlying [`@evixor/evixor-runtime`](https://www.npmjs.com/package/@evixor/evixor-runtime) package is governed by a separate proprietary license — refer to its own terms for details.
+The underlying [`@evixor/evixor-runtime`](https://github.com/evixor-dev/evixor-runtime) package is also licensed under the [MIT License](https://github.com/evixor-dev/evixor-runtime/blob/main/LICENSE).
